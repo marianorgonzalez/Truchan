@@ -1,11 +1,24 @@
 using UnityEngine;
 using UnityEngine.Audio;
+using UnityEngine.UI;
 
 public class AudioManager : MonoBehaviour
 {
   [SerializeField] AudioSource sfxSource;
   [SerializeField] AudioSource musicSource;
   [SerializeField] AudioMixer mixer;
+
+  float baseMasterVolume;
+  float baseSFXVolume;
+  float baseMusicVolume;
+
+  void Start()
+  {
+      mixer.GetFloat("MasterVolume", out baseMasterVolume);
+      mixer.GetFloat("SFXVolume", out baseSFXVolume);
+      mixer.GetFloat("MusicVolume", out baseMusicVolume);
+  }
+
   public void PlayMusic(AudioClip music)
   {
     if (music == null)
@@ -59,13 +72,19 @@ public class AudioManager : MonoBehaviour
     SetVolume("SFXVolume", value);
   }
 
-  private void SetVolume(string parameter, float value)
+  private void SetVolume(string parameter, float normalizedValue)
   {
-    float volume = value <= 0.0001f
+    float volume = normalizedValue <= 0.0001f
         ? -80f
-        : Mathf.Log10(value) * 20f;
-
+        : Mathf.Log10(normalizedValue) * 20f;
     mixer.SetFloat(parameter, volume);
+  }
+
+  public float GetNormalizedVolume(string channel)
+  {
+    float volume;
+    mixer.GetFloat(channel, out volume);
+    return Mathf.Pow(10, volume / 20);
   }
 
   private void Update()

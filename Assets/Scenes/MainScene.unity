@@ -339,6 +339,10 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  masterVolumeSlider: {fileID: 1043796093}
+  sfxVolumeSlider: {fileID: 1882742733}
+  musicVolumeSlider: {fileID: 1299194362}
+  audioManager: {fileID: 41481872}
 --- !u!4 &123603854
 Transform:
   m_ObjectHideFlags: 0

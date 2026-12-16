@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.UI;
 
 public class PauseMenu : MonoBehaviour
 {
@@ -7,9 +8,13 @@ public class PauseMenu : MonoBehaviour
   private bool isPaused;
   [SerializeField] UnityEvent OnPause;
   [SerializeField] UnityEvent OnResume;
+  [SerializeField] Slider masterVolumeSlider;
+  [SerializeField] Slider sfxVolumeSlider;
+  [SerializeField] Slider musicVolumeSlider;
+  [SerializeField] AudioManager audioManager;
 
-  private void Update()
-  {
+    private void Update()
+    {
     if (Input.GetKeyDown(KeyCode.Escape))
     {
       if (isPaused)
@@ -24,6 +29,9 @@ public class PauseMenu : MonoBehaviour
     isPaused = true;
     pauseMenu.SetActive(true);
     Time.timeScale = 0f;
+    masterVolumeSlider.value = audioManager.GetNormalizedVolume("MasterVolume");
+    sfxVolumeSlider.value = audioManager.GetNormalizedVolume("SFXVolume");
+    musicVolumeSlider.value = audioManager.GetNormalizedVolume("MusicVolume");
   }
 
   public void Resume()
