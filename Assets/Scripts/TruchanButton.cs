@@ -29,7 +29,7 @@ public class TruchanButton : MonoBehaviour
     spriteRenderer.color = Color.Lerp(Color.white, Color.darkRed, Mathf.InverseLerp(0, duration, durationTimer));
     if (durationTimer > duration && damageDealt == false)
     {
-      Utilities.DealDamageToPlayer(damage, true);
+      Utilities.DealDamageToPlayer(damage, false);
       damageDealt = true;
       Destroy(gameObject);
       OnButtonDestroyed?.Invoke(this);
