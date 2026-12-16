@@ -4002,7 +4002,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bcb8828cdb667d346a659f71166f14bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
-  maxHealth: 50
+  maxHealth: 25
   healthBar: {fileID: 370184887}
   portrait: {fileID: 1884657268}
   highHealthSprite: {fileID: 8497414358701915626, guid: 9f88278ad73f88d4d9690d262d82c1d8, type: 3}
