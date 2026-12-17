@@ -12,7 +12,15 @@ public class PauseMenu : MonoBehaviour
   [SerializeField] Slider sfxVolumeSlider;
   [SerializeField] Slider musicVolumeSlider;
   [SerializeField] AudioManager audioManager;
+  [SerializeField] bool showQuitButton = true;
+  [SerializeField] Button quitButton;
 
+    void Start()
+    {
+        masterVolumeSlider.onValueChanged.AddListener(audioManager.SetMasterVolume);
+        musicVolumeSlider.onValueChanged.AddListener(audioManager.SetMusicVolume);
+        sfxVolumeSlider.onValueChanged.AddListener(audioManager.SetSFXVolume);
+    }
     private void Update()
     {
     if (Input.GetKeyDown(KeyCode.Escape))
@@ -32,6 +40,8 @@ public class PauseMenu : MonoBehaviour
     masterVolumeSlider.value = audioManager.GetNormalizedVolume("MasterVolume");
     sfxVolumeSlider.value = audioManager.GetNormalizedVolume("SFXVolume");
     musicVolumeSlider.value = audioManager.GetNormalizedVolume("MusicVolume");
+    if (!showQuitButton)
+      quitButton.gameObject.SetActive(false);
   }
 
   public void Resume()
