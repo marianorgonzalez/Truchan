@@ -21,14 +21,14 @@ public class ButtonDestroyer : MonoBehaviour
     float spriteResetTime = Mathf.NegativeInfinity;
     [SerializeField] Animator anim;
     [SerializeField] AudioManager audioService;
-    bool isTutorial = true;
+    // Si es true, equivocarse de tecla no hace daño (pero se sigue viendo y escuchando el error)
+    [NonSerialized] public bool disableWrongButtonDamage;
 
     private void Awake()
     {
         var allKeys = (int[])Enum.GetValues(typeof(KeyCode));
         acceptedKeys = new();
         acceptedKeys.AddRange(allKeys.Where(key => key >= 97 && key <= 122).Cast<KeyCode>()); // Teclas de la A a la Z
-        acceptedKeys.AddRange(allKeys.Where(key => key >= 273 && key <= 276).Cast<KeyCode>()); // Flechas direccionales
     }
 
     private void Update()
@@ -59,7 +59,8 @@ public class ButtonDestroyer : MonoBehaviour
                     else if (Time.time - lastDamageTime > invulnerabilityTime)
                     {
                         anim.SetTrigger("damage");
-                        Utilities.DealDamageToPlayer(isTutorial? 0: wrongButtonPressedDamage);
+                        if (!disableWrongButtonDamage)
+                            Utilities.DealDamageToPlayer(wrongButtonPressedDamage);
                         lastDamageTime = Time.time;
                         hands.sprite = damageReceivedSprite;
                         spriteResetTime = Time.time + damageReceivedSpriteDuration;
@@ -69,11 +70,4 @@ public class ButtonDestroyer : MonoBehaviour
             }
         }
     }
-
-    private void DestroyButtonsOfKey(KeyCode keyCode)
-    {
-
-    }
-
-    internal void IsntTutorial() => isTutorial=false;
 }
