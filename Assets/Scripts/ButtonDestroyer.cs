@@ -23,6 +23,7 @@ public class ButtonDestroyer : MonoBehaviour
     [SerializeField] AudioManager audioService;
     // Si es true, equivocarse de tecla no hace daño (pero se sigue viendo y escuchando el error)
     [NonSerialized] public bool disableWrongButtonDamage;
+    [SerializeField] ResultsPanelManager resultPanel;
 
     private void Awake()
     {
@@ -60,7 +61,10 @@ public class ButtonDestroyer : MonoBehaviour
                     {
                         anim.SetTrigger("damage");
                         if (!disableWrongButtonDamage)
+                        {
+                            resultPanel.RegisterAddMissedNote();
                             Utilities.DealDamageToPlayer(wrongButtonPressedDamage);
+                        }
                         lastDamageTime = Time.time;
                         hands.sprite = damageReceivedSprite;
                         spriteResetTime = Time.time + damageReceivedSpriteDuration;

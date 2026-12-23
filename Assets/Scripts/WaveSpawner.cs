@@ -16,6 +16,7 @@ public class WaveSpawner : MonoBehaviour
     [SerializeField] int damageToNotPressAllButtons = 12;
     [SerializeField] AudioManager audioService;
     [SerializeField] AudioClip wrongButtonPressedClip;
+    [SerializeField] ResultsPanelManager resultPanel;
 
     public IEnumerator SpawnWaveCollection(ButtonWaveCollection waveCollection)
     {
@@ -41,14 +42,20 @@ public class WaveSpawner : MonoBehaviour
                 foreach (var btn in currentWaveButtons)
                 {
                     if (btn != null)
+                    {
+                        resultPanel.RegisterAddWrongHit();
                         Destroy(btn.gameObject);
+                    }
                 }
 
+                resultPanel.RegisterAddFailedWave();
                 i--; // repite la misma wave
                 yield return new WaitForSeconds(wave.timeUntilNextWave);
             }
             else if (i != waveCollection.waves.Count - 1)
             {
+
+                resultPanel.RegisterAddCorrectWave();
                 OnWaveFinished?.Invoke();
                 yield return new WaitForSeconds(wave.timeUntilNextWave);
             }
@@ -85,5 +92,6 @@ public class WaveSpawner : MonoBehaviour
     private void OnButtonDestroyed(TruchanButton button)
     {
         currentWaveButtons.Remove(button);
+        resultPanel.RegisterAddCorrectHit();
     }
 }

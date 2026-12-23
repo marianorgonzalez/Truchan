@@ -21,8 +21,10 @@ public class GameDirector : MonoBehaviour
     [SerializeField] PlayerHealth health;
     bool levelFinished = false;
     bool playerDied = false;
+    bool pressContinue = false;
     [SerializeField] TextMeshProUGUI textTittle;
     [SerializeField] Animator animTittle;
+    [SerializeField] ResultsPanelManager resultPanel;
 
     private void Awake()
     {
@@ -36,8 +38,11 @@ public class GameDirector : MonoBehaviour
 
     IEnumerator ExecuteLevel(LevelData level)
     {
+        resultPanel.ResetResultsData();
         textTittle.text = level.actTittle;
+        resultPanel.RegisterLevelName(level.actTittle);
         levelFinished = playerDied = false;
+        pressContinue = false;
         health.RestoreAllHealth();
         // Preparacion de objetos del nivel
         if (truchanContainer.transform.childCount > 0)
@@ -64,15 +69,17 @@ public class GameDirector : MonoBehaviour
         }
         buttonDestroyer.disableWrongButtonDamage = false;
 
-        StartCoroutine(waveSpawner.SpawnWaveCollection(level.waves));
+        var spawner = StartCoroutine(waveSpawner.SpawnWaveCollection(level.waves));
         // esperamos a que el jugador gane o pierda
         yield return new WaitUntil(() => levelFinished || playerDied);
-
         // limpieza
-        //waveSpawner.OnWaveFinished.RemoveListener(resetAction);
         waveSpawner.OnWaveCollectionFinished.RemoveListener(OnLevelFinished);
         buttonDestroyer.enabled = false;
         audioManager.StopAllMusic();
+        resultPanel.CompleteLevel();
+        StopCoroutine(spawner);
+        yield return new WaitUntil(() => pressContinue);
+        //waveSpawner.OnWaveFinished.RemoveListener(resetAction);
         if (levelFinished)
         {
             truchanAnimator.SetTrigger("win");
@@ -111,4 +118,5 @@ public class GameDirector : MonoBehaviour
     }
     public void OnPlayerDeath() => playerDied = true;
     public void OnLevelFinished() => levelFinished = true;
+    public void OnPressContinue() => pressContinue = true;
 }
