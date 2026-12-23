@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 
 public class GameDirector : MonoBehaviour
 {
-    [SerializeField] LevelData firstLevel;
+    [SerializeField] LevelData[] levels;
     [SerializeField] GameObject truchanContainer;
     [SerializeField] ButtonDestroyer buttonDestroyer;
     [SerializeField] WaveSpawner waveSpawner;
@@ -33,11 +33,16 @@ public class GameDirector : MonoBehaviour
     }
     private void Start()
     {
-        StartCoroutine(ExecuteLevel(firstLevel));
+        var currentLevelIndex = GameProgressManager.Instance.GetCurrentAct();
+        currentLevelIndex = Mathf.Clamp(currentLevelIndex, 1, levels.Length);
+        currentLevelIndex--;
+        var level = levels[currentLevelIndex];
+        StartCoroutine(ExecuteLevel(level));
     }
 
     IEnumerator ExecuteLevel(LevelData level)
     {
+        GameProgressManager.Instance.SaveProgress(level.actNumber);
         resultPanel.ResetResultsData();
         textTittle.text = level.actTittle;
         resultPanel.RegisterLevelName(level.actTittle);

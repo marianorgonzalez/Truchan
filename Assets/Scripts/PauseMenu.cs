@@ -1,5 +1,7 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class PauseMenu : MonoBehaviour
@@ -53,8 +55,9 @@ public class PauseMenu : MonoBehaviour
         OnResume?.Invoke();
     }
 
-    public void Quit()
+    public void BackToMainMenu()
     {
-        Application.Quit();
+        Resume();
+        SceneManager.LoadScene("MainMenu");
     }
 }

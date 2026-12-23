@@ -19,3 +19,4 @@ MonoBehaviour:
   tutorial:
     TutorialButton: {fileID: 5465185492187562849, guid: f5e01100888df7c4ebbd20716169ccba, type: 3}
   actTittle: Acto 1\nLevitacion
+  actNumber: 1

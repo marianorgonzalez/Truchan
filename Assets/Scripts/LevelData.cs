@@ -9,4 +9,5 @@ public class LevelData : ScriptableObject
     public LevelData nextLevel;
     public TutorialData tutorial;
     public string actTittle;
+    public int actNumber = 0;
 }
