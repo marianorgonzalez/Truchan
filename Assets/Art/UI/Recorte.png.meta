@@ -1,10 +1,22 @@
 fileFormatVersion: 2
-guid: 37d1b88e62fa62a428a875278cbb438a
+guid: a73b07471d9207346a2c5d0f404b65cd
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -5065326760128452743
-    second: Mago_UI_v2_0002s_0000_Layer-7_0
+      213: -1084337106124999704
+    second: Recorte_0
+  - first:
+      213: -6594668677722181265
+    second: Recorte_1
+  - first:
+      213: 7013750969643109398
+    second: Recorte_2
+  - first:
+      213: 2856264520860292733
+    second: Recorte_3
+  - first:
+      213: -5901214050075730112
+    second: Recorte_4
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -72,7 +84,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 1024
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
@@ -85,6 +97,19 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
@@ -113,23 +138,89 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Mago_UI_v2_0002s_0000_Layer-7_0
+      name: Recorte_0
       rect:
         serializedVersion: 2
         x: 0
-        y: 0
-        width: 107
-        height: 108
+        y: 512
+        width: 512
+        height: 512
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 977634f162854b9b0800000000000000
-      internalID: -5065326760128452743
+      spriteID: 8e3f4a4a529a3f0f0800000000000000
+      internalID: -1084337106124999704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Recorte_1
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6179f417c70b74a0800000000000000
+      internalID: -6594668677722181265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Recorte_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61c01a0b859d55160800000000000000
+      internalID: 7013750969643109398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Recorte_3
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d76dd66d27d73a720800000000000000
+      internalID: 2856264520860292733
       vertices: []
       indices: 
       edges: []
@@ -138,7 +229,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: f9b66c6a34d3fbf459f850e330c6b417
     internalID: 0
     vertices: []
     indices: 
@@ -146,9 +237,14 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":2.0,"y":2.0},"gridSpriteSize":{"x":512.0,"y":512.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Mago_UI_v2_0002s_0000_Layer-7_0: -5065326760128452743
+      Recorte_0: -1084337106124999704
+      Recorte_1: -6594668677722181265
+      Recorte_2: 7013750969643109398
+      Recorte_3: 2856264520860292733
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
